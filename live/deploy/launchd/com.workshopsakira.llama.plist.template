@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.workshopsakira.llama</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__LLAMA_BIN__</string>
+    <string>--model</string>
+    <string>__LLAMA_MODEL_PATH__</string>
+    <string>--mmproj</string>
+    <string>__LLAMA_MMPROJ_PATH__</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>__LLAMA_PORT__</string>
+    <string>--ctx-size</string>
+    <string>__LLAMA_CTX_SIZE__</string>
+    <string>--n-gpu-layers</string>
+    <string>99</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__APP_DIR__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME_DIR__</string>
+    <key>TZ</key>
+    <string>Asia/Jakarta</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>__APP_DIR__/logs/llama.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__APP_DIR__/logs/llama.err.log</string>
+</dict>
+</plist>

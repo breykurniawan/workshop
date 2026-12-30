@@ -1,0 +1,46 @@
+{
+  "name": "bengkel-las-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIM Bengkel Las versi live — CV. Satria Kirana (Workshop Sakira). Sistem informasi usaha bengkel las & konstruksi baja, hulu-hilir.",
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:native": "bash ../tests/native.sh",
+    "test:watch": "vitest",
+    "db:setup": "tsx scripts/migrate.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:check": "node --require tsx/cjs scripts/check-dev.ts",
+    "db:seed:local": "node --require tsx/cjs scripts/local-dev.ts seed",
+    "db:demo:local": "node --require tsx/cjs scripts/local-dev.ts demo",
+    "db:import:sbr": "node --require tsx/cjs scripts/import-sbr.cjs",
+    "dev:local": "node --require tsx/cjs scripts/local-dev.ts start",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:import": "tsx scripts/import-master.ts",
+    "db:reset": "tsx scripts/reset.ts",
+    "user:create": "tsx scripts/create-user.ts",
+    "user:reset-password": "tsx scripts/reset-password.ts",
+    "db:backup": "bash deploy/backup.sh",
+    "db:restore": "bash deploy/restore.sh",
+    "db:backup:win": "powershell -NoProfile -ExecutionPolicy Bypass -File ../deploy-windows/scripts/backup.ps1",
+    "db:restore:win": "powershell -NoProfile -ExecutionPolicy Bypass -File ../deploy-windows/restore.ps1"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.0",
+    "nodemailer": "^11.1.0",
+    "pg": "^8.11.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^6.4.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.6.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

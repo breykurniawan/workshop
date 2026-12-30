@@ -1,0 +1,54 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sakira · Kotak masuk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#192d30;font:15px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#143739;color:white;padding:16px 4%;justify-content:space-between}header b{letter-spacing:3px}header span{color:#ffd28b}main{width:94%;max-width:1400px;margin:24px auto;display:grid;grid-template-columns:28% 1fr 24%;border:1px solid #dce2df;border-radius:15px;background:white;overflow:hidden}section,aside,article{padding:20px;min-width:0}section,aside{border-right:1px solid #e2e8e5}h2,h3,p{margin:0 0 10px}small,label{color:#54676a}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ccd8d4;border-radius:9px;padding:9px 12px;max-width:100%}button,select{cursor:pointer}button:hover,.active{background:#e3f3ec;border-color:#22836f}button.primary{background:#126151;color:white;margin-left:auto}input,textarea{width:100%;margin:8px 0}textarea{resize:vertical}nav button,.row button{font-size:13px}.case{display:block;text-align:left;width:100%;margin:10px 0;padding:14px}.case span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{color:#976013;font-size:13px}.feed{background:#f5f7f5;padding:14px;margin:16px -20px;min-height:255px;max-height:42vh;overflow:auto}.bubble{padding:12px;background:white;border:1px solid #e2e8e5;border-radius:13px;width:86%;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.mine{background:#dff2e9;margin-left:auto}.bad{color:#9b321e;background:#fff1e9}hr{border:0;border-top:1px solid #e2e8e5;margin:20px 0}#back{display:none}#notice{color:#94520c;margin-top:10px}aside select{width:100%;margin-bottom:10px}article button{margin-top:8px}
+@media(max-width:1000px){main{grid-template-columns:34% 1fr}article{grid-column:1/-1}}@media(max-width:690px){main{display:block;margin:10px auto}#back{display:inline-block;margin-bottom:12px}body:not(.detail) section,body:not(.detail) article,.detail aside{display:none}.feed{min-height:140px}section{padding:15px}.feed{margin:12px -15px}}
+</style>
+<header><b>SAKIRA / LAYANAN</b><span>Simulasi • Tidak ada pesan yang dikirim</span><button style="color:#143739" onclick="location.reload()">Atur ulang</button></header>
+<main><aside><h2>Kotak masuk</h2><input id=q placeholder="Cari kontak atau proyek" aria-label="Cari" oninput="list()"><select id=filter aria-label="Filter kasus" onchange="list()"><option>Semua</option><option>Perlu dibalas</option><option>Gagal kirim</option><option>Menunggu pelanggan</option><option>Selesai</option></select><div id=cases></div></aside>
+<section><button id=back onclick="document.body.classList.remove('detail')">← Kotak masuk</button><h2 id=person></h2><div id=status class=tag></div><div class=feed id=feed></div>
+<nav><button id=wa onclick="switchTo('WhatsApp')">WhatsApp</button><button id=em onclick="switchTo('Email')">Email</button></nav>
+<small id=recipient></small><input id=subject aria-label="Subjek email" placeholder="Subjek email" oninput="current.subject=this.value">
+<div class=row><button onclick="template()">Gunakan templat</button><button onclick="el('body').value='';save()">Kosongkan</button></div>
+<textarea id=body aria-label="Isi pesan" rows=4 oninput="save()" placeholder="Tulis balasan…"></textarea>
+<div class=row><label><input type=checkbox id=fail style="width:auto"> Simulasikan gagal</label><button class=primary id=send onclick="send()"></button></div><div id=notice role=status></div></section>
+<article><small>PROYEK</small><h3 id=project></h3><p id=info></p><hr><small>PENANGGUNG JAWAB</small><p id=owner></p><button onclick="current.owner='Saya';render()">Ambil tugas</button><hr><h3>Tindak lanjut</h3><p id=due></p><button onclick="remind()">Ingatkan besok • 09.00</button><button onclick="finish()">Tandai selesai</button><hr><button onclick="incoming()">Simulasi pesan masuk</button></article></main>
+<script>
+const el=id=>document.getElementById(id),WA='WhatsApp',EM='Email',pending='Perlu dibalas',failed='Gagal kirim';
+function make(name,project,info,channel,text,reply,n){
+return {name,project,info,channel,reply,phone:'+62 8XX 0000 000'+n,email:name.toLowerCase()+'@example.invalid',subject:project,owner:'Belum ditugaskan',status:pending,drafts:{},messages:[[channel,text,false,false]],due:''}}
+const data=[
+make('Rina','Kanopi • Cibinong','Survei awal · 4 × 6 m. Jenis atap dan foto lokasi belum ada.',WA,'Bisa hitungkan kanopi 4 × 6 di Cibinong?','Selamat siang, Bu Rina. Untuk kanopi 4 × 6 meter di Cibinong, apakah Ibu sudah memilih jenis atap? Kalau ada, boleh kirim foto lokasi pemasangannya?',1),
+make('Dimas','Pagar • QUO-024','Revisi ukuran diminta. Konfirmasi engineer sebelum menjanjikan harga.',EM,'Panjang pagarnya bisa diubah jadi 7 meter?','Baik, Pak Dimas. Kami akan cek perubahan panjang menjadi 7 meter dengan tim teknik sebelum memperbarui penawaran.',2),
+make('Sari','Railing • INV-018','Invoice terbit. Periksa alamat email sebelum mencoba lagi.',EM,'Mohon konfirmasi apakah invoice sudah terbit.','Selamat siang, Bu Sari. Invoice INV-018 sudah terbit. Apakah alamat email ini bisa digunakan untuk menerima salinannya?',3)];
+data[1].messages.unshift([WA,'Saya sudah menerima penawaran QUO-024.',false,false]);
+data[2].messages.push([EM,data[2].reply,true,true]);data[2].drafts[EM]=data[2].reply;data[2].status=failed;
+let current=data[0],channel=WA;
+function put(id,text){el(id).textContent=text}
+function list(){
+const box=el('cases');box.replaceChildren();
+for(const c of data){
+if(!(c.name+' '+c.project).toLowerCase().includes(el('q').value.toLowerCase())||(el('filter').value!='Semua'&&c.status!=el('filter').value))continue;
+const b=document.createElement('button');b.className='case'+(c===current?' active':'');
+for(const [tag,t] of [['b',c.name+' · '+c.messages.at(-1)[0]],['span',c.messages.at(-1)[1]],['small',c.status+' · '+c.owner]]){
+const x=document.createElement(tag);x.textContent=t;b.append(x)}
+b.onclick=()=>{current=c;document.body.classList.add('detail');switchTo(c.channel)};box.append(b)}
+if(!box.children.length)box.textContent='Tidak ada kasus yang cocok.'}
+function switchTo(ch){channel=ch;el('fail').checked=false;render()}
+function render(){
+list();const c=current;for(const k of ['project','info','status','owner'])put(k,c[k]);put('person',c.name);put('due',c.due||'Belum ada pengingat');put('notice','');
+const f=el('feed');f.replaceChildren();
+for(const [ch,t,mine,bad] of c.messages){const x=document.createElement('div');x.className='bubble'+(mine?' mine':'')+(bad?' bad':'');const s=document.createElement('small');s.textContent=ch+' · '+(mine?(bad?'Gagal dikirim':'Diterima penyedia'):c.name);x.append(s,document.createElement('br'),t);f.append(x)}f.scrollTop=f.scrollHeight;
+el('wa').className=channel===WA?'active':'';el('em').className=channel===EM?'active':'';
+put('recipient','Kepada '+(channel===WA?c.phone:c.email));el('subject').hidden=channel===WA;el('subject').value=c.subject;
+el('body').value=c.drafts[channel]||'';put('send','Kirim '+channel+' ke '+c.name)}
+function save(){current.drafts[channel]=el('body').value}
+function template(){if(el('body').value.trim())return put('notice','Kosongkan draf dahulu agar tulisan Anda tidak tertimpa.');el('body').value=current.reply;save()}
+function send(){
+const t=el('body').value.trim(),bad=el('fail').checked,c=current;
+if(!t||(channel===EM&&!c.subject.trim()))return put('notice','Lengkapi isi pesan dan subjek email bila diperlukan.');
+c.messages.push([channel,t,true,bad]);c.status=bad?failed:'Menunggu pelanggan';c.owner='Saya';if(!bad)c.drafts[channel]='';el('fail').checked=false;render();put('notice',bad?'Simulasi gagal. Draf tetap tersedia. Periksa tujuan sebelum mencoba lagi.':'Simulasi berhasil. Tidak ada pengiriman nyata.')}
+function remind(){const d=new Date();d.setDate(d.getDate()+1);current.due=d.toLocaleDateString('id-ID',{day:'numeric',month:'long'})+' • 09.00';render()}
+function finish(){if(current.status===failed)return put('notice','Tangani kegagalan pengiriman dahulu.');current.status='Selesai';current.due='';render()}
+function incoming(){current.messages.push([channel,'Apakah ada kabar terbaru?',false,false]);current.channel=channel;current.status=pending;current.due='';render();put('notice','Pesan baru masuk. Periksa kembali draf sebelum membalas.')}
+render()
+</script></html>

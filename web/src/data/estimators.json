@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "slug": "kanopi",
+      "title": "Kalkulator harga kanopi",
+      "description": "Hitung perkiraan biaya kanopi Alderon, spandek atau membran dari ukuran teras dan carport. Bandingkan simulasi tiap pilihan sebelum meminta survei.",
+      "body": "Ukur panjang dan lebar area yang ingin ditutup. Misalnya, carport 3 × 5 meter memiliki luas 15 m². Pilih jenis kanopi satu per satu untuk membandingkan biaya. Jika ingin membandingkan dua pilihan untuk area yang sama, hapus pilihan pertama dari RAB sebelum menambahkan yang kedua. Konfirmasikan spesifikasi rangka, talang dan pemasangan saat meminta penawaran."
+    },
+    {
+      "slug": "pagar",
+      "title": "Kalkulator harga pagar besi",
+      "description": "Perkirakan biaya pagar besi minimalis berdasarkan panjang dan tinggi daun pagar. Siapkan ukuran dan lokasi untuk meminta penawaran di Bogor dan Jabodetabek.",
+      "body": "Ukur panjang dan tinggi setiap daun pagar. Dua daun berukuran sama, masing-masing 2 × 1,5 meter, memiliki luas total 6 m². Masukkan jumlah unit 2. Untuk ukuran berbeda, tambahkan satu per satu. Sampaikan pilihan pagar geser atau ayun agar tim dapat memeriksa kebutuhan rel, roda, engsel dan tiang."
+    }
+  ]
+}

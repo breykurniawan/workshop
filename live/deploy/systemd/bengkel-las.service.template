@@ -1,0 +1,23 @@
+[Unit]
+Description=SIM Bengkel Las - CV. Satria Kirana (Workshop Sakira)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__APP_USER__
+Group=__APP_GROUP__
+WorkingDirectory=__APP_DIR__
+Environment=NODE_ENV=production
+Environment=TZ=Asia/Jakarta
+ExecStart=__NODE_BIN__ __APP_DIR__/node_modules/tsx/dist/cli.mjs __APP_DIR__/src/server/index.ts
+Restart=always
+RestartSec=5
+# Batasi hak akses tulis: aplikasi hanya perlu membaca kode dan menulis logs/
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=append:__APP_DIR__/logs/server.log
+StandardError=append:__APP_DIR__/logs/server.err.log
+
+[Install]
+WantedBy=multi-user.target

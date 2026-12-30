@@ -1,0 +1,17 @@
+﻿activity_code,activity_name
+PR001,Material Receiving
+PR002,Material Cutting
+PR003,Material Preparation
+PR004,Drilling
+PR005,Bending
+PR006,Fitting
+PR007,Welding
+PR008,Grinding
+PR009,Assembly
+PR010,Painting
+PR011,Finishing
+PR012,Quality Inspection
+PR013,Packing
+PR014,Loading
+PR015,Installation
+PR016,Commissioning

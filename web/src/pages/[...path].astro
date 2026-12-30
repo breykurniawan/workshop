@@ -1,0 +1,76 @@
+---
+import Estimator from '../components/Estimator.astro'
+import Base from '../layouts/Base.astro'
+import {groups} from '../catalog'
+import {wa,site} from '../site'
+export function getStaticPaths(){
+ return groups.flatMap(group=>[
+ {params:{path:group.path},props:{group,item:null}},
+ ...group.items.map(item=>({params:{path:group.path+'/'+item.slug},props:{group,item}}))
+ ])
+}
+const {group,item}=Astro.props
+const kind=item?group.path:undefined
+const heading=item?.seoTitle||item?.title||group.label
+const crumbs=[{name:'Beranda',path:'/'},{name:group.label,path:'/'+group.path+'/'}]
+if(item) crumbs.push({name:item.title,path:Astro.url.pathname})
+const serviceFor=(category?:string)=>category==='Baja'?'konstruksi-baja':
+ ['Kanopi','Membran'].includes(category||'')?'kanopi-pagar':''
+const target=kind==='produk'?'roofing-cladding':kind==='artikel'&&item?.slug==='persiapan-survei-kanopi'?'kanopi-pagar':serviceFor(item?.category)
+const related=groups.flatMap(g=>g.items.filter(entry=>{
+ if(kind!=='layanan') return g.path==='layanan'&&entry.slug===target
+ if(g.path==='portofolio') return serviceFor(entry.category)===item?.slug
+ if(g.path==='artikel') return item?.slug==='kanopi-pagar'&&entry.slug==='persiapan-survei-kanopi'
+ return false
+}).map(entry=>({name:entry.title,path:'/'+g.path+'/'+entry.slug+'/'})))
+if(item?.slug==='roofing-cladding') related.push({name:'Katalog profil atap',path:'/produk/'})
+const calculator=kind==='estimasi-biaya'?item?.slug:kind==='layanan'&&item?.slug==='mezzanine'?'mezzanine':undefined
+const extra:Record<string,string[]>={
+ 'depok':['layanan/kanopi-pagar','estimasi-biaya/kanopi','estimasi-biaya/pagar','artikel/pagar-geser-atau-ayun'],
+ 'bekasi':['layanan/konstruksi-baja','layanan/roofing-cladding','artikel/permintaan-penawaran-baja-gudang'],
+ 'biaya-kanopi-3x5':['estimasi-biaya/kanopi','layanan/kanopi-pagar','portofolio/proyek-25'],
+ 'pagar-geser-atau-ayun':['estimasi-biaya/pagar','layanan/kanopi-pagar','area/depok'],
+ 'permintaan-penawaran-baja-gudang':['layanan/konstruksi-baja','portofolio/proyek-1','area/bekasi'],
+ 'kanopi-pagar':['area/depok','artikel/biaya-kanopi-3x5','artikel/pagar-geser-atau-ayun','estimasi-biaya/kanopi','estimasi-biaya/pagar'],
+ 'persiapan-survei-kanopi':['estimasi-biaya/kanopi'],
+ 'kanopi':['layanan/kanopi-pagar','artikel/persiapan-survei-kanopi'],
+ 'pagar':['layanan/kanopi-pagar'],
+ 'konstruksi-baja':['artikel/permintaan-penawaran-baja-gudang','area/bekasi','layanan/mezzanine','layanan/roofing-cladding'],
+ 'mezzanine':['layanan/konstruksi-baja'],
+ 'roofing-cladding':['area/bekasi','layanan/konstruksi-baja'],
+ 'interior-industrial':['layanan/desain-renovasi','layanan/mezzanine'],
+ 'desain-renovasi':['layanan/interior-industrial','layanan/kanopi-pagar'],
+ 'epoxy-flooring':['layanan/konstruksi-baja','area/bekasi']
+}
+for(const g of groups) for(const entry of g.items){
+ const path=g.path+'/'+entry.slug
+ if(item && extra[item.slug]?.includes(path)) related.push({name:entry.title,path:'/'+path+'/'})
+}
+if(kind==='portofolio') related.push(target==='kanopi-pagar'?
+ {name:'Persiapan survei kanopi',path:'/artikel/persiapan-survei-kanopi/'}:
+ {name:'Panduan penawaran gudang',path:'/artikel/permintaan-penawaran-baja-gudang/'})
+if(kind==='area') related.push({name:'Alamat workshop dan jam buka',path:'/lokasi/'})
+const description=kind==='produk'?heading+' · '+item?.system+' · '+item?.description:
+ item?.description||heading+' · '+site.intro
+const message=kind==='layanan'?'Halo Sakira, saya ingin meminta penawaran '+item?.title+'.\nLokasi proyek: \nUkuran perkiraan: \nTarget pengerjaan: ':'Halo Sakira, saya ingin berkonsultasi tentang '+heading+'.'
+---
+<Base title={heading+' | Sakira Workshop'} description={item?.seoDescription?.trim()||description} {crumbs} {kind} {heading} image={item?.ogImage||item?.image}>
+<main><div class="wrap detail">
+<div role="navigation" aria-label="Jejak halaman">{crumbs.map((c,i)=>i===crumbs.length-1?<span aria-current="page">{c.name}</span>:<><a href={c.path}>{c.name}</a> / </>)}</div>
+<h1>{heading}</h1>
+{group.path==='area'&&!item&&<p>Workshop kami berada di Sukahati, Cibinong. Pilih panduan di bawah ini atau lihat <a href="/lokasi/">wilayah layanan dan jadwal kunjungan</a>.</p>}
+{item ? <>
+{item.image && <img src={item.image} alt={heading}/>}
+{(item.category||item.system)&&<div class="tag">{item.category||item.system}</div>}
+<p>{item.description}</p>
+{item.body && item.body.split('\n\n').map(paragraph=><p>{paragraph}</p>)}
+{item.brief && <><h2>Data untuk penawaran</h2><p>{item.brief}</p></>}
+<div class="actions">{calculator && <a class="btn" href="#estimasi">Hitung estimasi ↓</a>}<a class="btn" href={wa(message,item.channel==='interior')}>{kind==='layanan'?'Minta penawaran':'Konsultasi'} via WhatsApp ↗</a>
+{kind==='portofolio'&&target==='kanopi-pagar'&&<a href="/estimasi-biaya/kanopi/">Estimasi kanopi →</a>}</div>
+{related.length>0 && <aside><h2>Referensi terkait</h2>
+{related.map(link=><p><a href={link.path}>{link.name} →</a></p>)}</aside>}
+</> : <div class="grid">{group.items.map(entry=><article>
+{entry.image&&<img src={entry.image} alt={entry.title} loading="lazy"/>}
+<h2><a href={'/'+group.path+'/'+entry.slug+'/'}>{entry.title} ↗</a></h2><p>{entry.description}</p></article>)}</div>}
+</div>{calculator && <Estimator category={calculator}/>}</main>
+</Base>

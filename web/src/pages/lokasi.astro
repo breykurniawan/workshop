@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import {site,locationInfo as info,wa} from '../site'
+const crumbs=[{name:'Beranda',path:'/'},{name:'Lokasi',path:'/lokasi/'}]
+---
+<Base title="Alamat dan Jam Buka Workshop Sakira di Sukahati, Cibinong"
+ description={'Petunjuk arah ke Workshop Sakira di '+info.address+'. Cek jam buka dan konsultasikan jadwal survei proyek di Jabodetabek.'} {crumbs}>
+<main class="wrap detail">
+<div role="navigation" aria-label="Jejak halaman"><a href="/">Beranda</a> / <span aria-current="page">Lokasi</span></div>
+<h1>Workshop Sakira di Sukahati, Cibinong</h1>
+<p><strong>{site.company}</strong><br/>{info.address}<br/>{info.hours}</p>
+<div class="actions"><a class="btn" href={info.directions}>Petunjuk arah ↗</a><a href={info.map}>Lihat profil dan ulasan di Google Maps ↗</a></div>
+<h2>Sebelum datang ke bengkel</h2>
+<p>Hubungi tim untuk memastikan jadwal, terutama pada hari libur. Jika ingin membahas desain, siapkan foto lokasi, ukuran awal dan contoh yang Anda sukai.</p>
+<div class="actions"><a class="btn" href={wa('Halo Workshop Sakira, saya ingin mengatur waktu kunjungan ke bengkel Sukahati. Kapan tim tersedia?')}>Atur kunjungan via WhatsApp ↗</a><a href={'tel:+'+site.phone}>Telepon +{site.phone}</a></div>
+<h2>Survei dan pemasangan di Jabodetabek</h2>
+<p>Tim berangkat dari Cibinong, Kabupaten Bogor. Untuk proyek di Jakarta, Bogor, Depok, Tangerang atau Bekasi, kirim kecamatan dan titik lokasi agar tim dapat memeriksa akses kendaraan, jadwal serta kemungkinan biaya mobilisasi.</p>
+<p><a href="/area/">Panduan survei per wilayah</a> · <a href="/area/depok/">Rumah di Depok</a> · <a href="/area/bekasi/">Gudang di Bekasi</a></p>
+<h2>Rumah dan tempat usaha</h2>
+<p>Untuk <a href="/layanan/kanopi-pagar/">kanopi atau pagar</a>, sertakan foto tampak depan dan lebar akses. Anda juga dapat <a href="/estimasi-biaya/">menghitung perkiraan biaya</a> sebelum meminta survei.</p>
+<h2>Gudang dan pabrik</h2>
+<p>Untuk <a href="/layanan/konstruksi-baja/">fabrikasi baja</a> atau <a href="/layanan/roofing-cladding/">pekerjaan atap dan dinding</a>, siapkan denah, batas jam kerja serta persyaratan masuk area proyek.</p>
+<a class="btn" href={wa('Halo Workshop Sakira, mohon cek jadwal survei.\nKecamatan dan kota: \nJenis pekerjaan: \nUkuran awal: \nAkses lokasi: ')}>Cek jadwal survei ↗</a>
+</main>
+</Base>

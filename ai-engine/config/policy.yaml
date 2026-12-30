@@ -1,0 +1,16 @@
+# Policy proposal, not an enforcement layer yet.
+default: deny
+production_mutations: false
+raw_sql_from_model: false
+autonomous_journal_posting: false
+autonomous_message_sending: false
+training_requires_review: true
+deployment_requires_review: true
+tool_candidates_read_only:
+  - get_project_summary
+  - get_inventory_balance
+  - get_receivable_aging
+  - lookup_coa
+  - get_customer_history
+  - get_quotation_items
+active_tools: []

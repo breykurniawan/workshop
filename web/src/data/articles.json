@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "title": "Apa yang perlu disiapkan sebelum survei kanopi?",
+      "slug": "persiapan-survei-kanopi",
+      "description": "Foto lokasi, ukuran awal, dan kebutuhan ruang membantu tim menyiapkan survei.",
+      "body": "Ambil foto dari depan dan samping agar posisi pintu, pagar, serta talang terlihat. Sertakan ukuran perkiraan panjang dan lebar area yang ingin ditutup.\n\nCeritakan kapan area paling sering dipakai dan apakah Anda ingin tetap mendapat cahaya alami. Informasi ini membantu kami membahas material dan bentuk atap yang sesuai.\n\nJika lokasi memiliki batas jam kerja atau akses kendaraan terbatas, sampaikan saat menentukan jadwal survei. Ukuran akhir akan diperiksa di lokasi sebelum penawaran disusun."
+    },
+    {
+      "slug": "biaya-kanopi-3x5",
+      "title": "Berapa biaya kanopi 3 × 5 meter?",
+      "description": "Luas dasar kanopi 3 × 5 meter adalah 15 m². Gunakan luas ini untuk membandingkan dua penawaran dengan cakupan pekerjaan yang sama.",
+      "body": "Contoh hitung. Jika penawaran pertama mencakup rangka dan atap dengan tarif T per meter persegi, subtotalnya 15 × T. Bila talang dan pengiriman dihitung terpisah, tambahkan keduanya sebelum membandingkan total. Pastikan dulu apakah penyedia menghitung luas denah atau ukuran atap setelah memperhitungkan kemiringan dan teritis.\n\nBuka kalkulator kanopi, isi panjang 5 m, lebar 3 m dan jumlah 1. Pilih jenis atap lalu tambahkan ke RAB. Unduh CSV untuk menyimpan alternatif pertama. Hapus baris tersebut sebelum mencoba bahan kedua agar dua alternatif tidak terjumlah sebagai satu pesanan.\n\nSebelum menyetujui harga, minta rincian profil rangka, jenis dan ketebalan penutup, finishing, talang, ongkos pasang, serta pembongkaran bila ada. Tarif di kalkulator hanya simulasi. Harga final mengikuti ukuran yang diperiksa dan lingkup tertulis."
+    },
+    {
+      "slug": "pagar-geser-atau-ayun",
+      "title": "Pagar geser atau ayun untuk carport sempit?",
+      "description": "Pilihan bergantung pada ruang kosong di samping pagar dan jarak mobil dari gerbang. Dua ukuran ini lebih berguna daripada lebar fasad saja.",
+      "body": "Untuk pagar geser, ukur panjang sisi tempat daun pagar akan parkir. Catat pilar, meteran, pohon, serta pintu pejalan kaki yang memotong jalur itu. Misalnya, bukaan tiga meter dengan sisi bebas dua meter perlu dibahas lebih lanjut sebelum memilih satu daun geser penuh.\n\nUntuk pagar ayun, buat sketsa lintasan ujung daun saat dibuka. Tandai posisi bumper mobil, jalur orang dan perubahan tinggi lantai. Perlihatkan sketsa beserta foto dari dalam carport kepada petugas survei.\n\nDi kalkulator pagar, masukkan ukuran per daun dan jumlah daun yang sama. Untuk dua daun masing-masing 1,5 × 1,8 m, luas totalnya 5,4 m². Jangan memasukkan lebar total 3 m dua kali. Minta rincian terpisah untuk roda, rel, engsel, kunci dan finishing."
+    },
+    {
+      "slug": "permintaan-penawaran-baja-gudang",
+      "title": "Cara meminta penawaran struktur baja gudang",
+      "description": "Gunakan satu daftar lingkup saat meminta harga fabrikasi dan pemasangan supaya biaya angkut, alat bantu dan pekerjaan atap dapat dibandingkan.",
+      "body": "Mulai dari satu versi gambar. Tuliskan nomor revisi, tanggal, lokasi proyek, fungsi gudang dan jadwal operasi. Bila baru ada sketsa, tandai ukuran yang masih perkiraan dan minta penyedia menyebutkan asumsi dalam estimasinya.\n\nPisahkan kolom material, fabrikasi, pelapisan, transportasi, pemasangan, alat angkat dan penutup atap. Untuk setiap baris, minta volume, satuan, harga dan pengecualian. Tandai item yang disediakan pemilik agar tidak terhitung dua kali.\n\nContoh permintaan. “Kami membutuhkan estimasi rangka gudang sesuai denah terlampir. Area bongkar muat tetap beroperasi. Mohon pisahkan biaya pemasangan per tahap, kebutuhan akses, pekerjaan yang dikecualikan dan masa berlaku harga.”\n\nSebelum membandingkan total, cek apakah kedua penawaran memakai revisi gambar dan batas pekerjaan yang sama. Klarifikasi baris kosong secara tertulis sebelum memilih penyedia."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sakiraworkshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.mjs",
+    "check": "astro check",
+    "cms": "PORT=8082 BIND_HOST=127.0.0.1 decap-server",
+    "editor": "node scripts/editor.mjs",
+    "release": "npm run check && npm run build && npm test && sh scripts/package.sh"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "decap-server": "3.11.6",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "es-module-lexer": "3.0.5",
+    "undici": "8.13.1",
+    "sharp": "0.35.5"
+  }
+}

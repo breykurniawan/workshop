@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "title": "Kanopi Alderon Twinwall",
+      "price": 550000,
+      "group": "kanopi"
+    },
+    {
+      "title": "Kanopi Alderon RS / Spandek",
+      "price": 420000,
+      "group": "kanopi"
+    },
+    {
+      "title": "Kanopi membran",
+      "price": 850000,
+      "group": "kanopi"
+    },
+    {
+      "title": "Pagar besi minimalis",
+      "price": 650000,
+      "group": "pagar"
+    },
+    {
+      "title": "Mezzanine besi",
+      "price": 1450000,
+      "group": "mezzanine"
+    }
+  ]
+}

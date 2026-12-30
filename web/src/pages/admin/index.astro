@@ -1,0 +1,7 @@
+---
+const enabled=import.meta.env.DEV || !!(import.meta.env.CMS_REPO && import.meta.env.CMS_AUTH_URL)
+---
+<!doctype html><html lang="id"><head><meta charset="utf-8"/><meta name="robots" content="noindex,nofollow"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Editor Sakira</title></head>
+<body>
+{enabled ? <script is:inline src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script> : <main><h1>Sakira Workshop</h1><p>Editor online belum diaktifkan.</p><a href="/">Kembali ke beranda</a></main>}
+</body></html>

@@ -1,0 +1,82 @@
+---
+import industry from '../data/industry.json'
+import reviews from '../data/testimonials.json'
+interface Review {title:string; quote:string; approved:boolean}
+const published=(reviews.items as Review[]).filter(r=>r.approved===true)
+import Base from '../layouts/Base.astro'
+import {site,wa,locationInfo} from '../site'
+import services from '../data/services.json'
+import products from '../data/products.json'
+import projects from '../data/projects.json'
+import Estimator from '../components/Estimator.astro'
+import faq from '../data/faq.json'
+import articles from '../data/articles.json'
+const portfolio=[...projects.items].sort((a,b)=>Number(b.title==='Rangka atap gudang')-Number(a.title==='Rangka atap gudang'))
+const first=portfolio[0]
+---
+<Base image={first.image}>
+<main>
+<section class="hero"><img id="cover" src={first.image} alt={first.title} fetchpriority="high"/>
+<div class="wrap"><div class="intro"><div class="tag">Cibinong, Bogor · {site.company}</div>
+<h1>{site.headline}<br/>{site.second}</h1><p>{site.intro}</p>
+<div class="actions"><a class="btn" href={wa("Halo Sakira, saya ingin meminta penawaran. Jenis pekerjaan, lokasi dan perkiraan ukuran proyek saya: ")}>Minta penawaran ↗</a><a class="btn outline" href="#karya">Lihat proyek ↓</a></div></div>
+<div class="row rail"><span id="caption" aria-live="polite">01 / 0{Math.min(3,projects.items.length)}　 {first.title}</span><div><button aria-label="Foto sebelumnya" onclick="slide(-1)">←</button> <button aria-label="Foto berikutnya" onclick="slide(1)">→</button></div></div></div></section>
+<section class="partners"><div class="wrap"><div class="tag">Klien Sakira</div><a class="clients" href="#logos" aria-label="Perbesar daftar logo klien"><img loading="lazy" id="clientSheet" src={site.clients} alt="Klien Sakira antara lain GRC board, FamilyMart, KCM, Hogy, COSMAX, Cikarang Listrindo, Zinus dan Cinépolis"></a>
+<dialog id="logos"><div class="row"><h3>Klien Sakira</h3><button aria-label="Tutup" onclick="this.closest('dialog').close()">×</button></div><img alt="Daftar logo klien Sakira"></dialog>
+</div></section>
+<section class="light" id="layanan"><div class="wrap"><div class="tag">Layanan</div><h2>Layanan workshop</h2><div class="grid">
+{services.items.map((s,i)=><article><small>0{i+1}</small><h3>{s.title}</h3><p>{s.description}</p><a href={'/layanan/'+s.slug+'/'}>Lihat detail →</a></article>)}</div></div></section>
+<section id="karya"><div class="wrap"><div class="tag">Portofolio</div><h2>Hasil pekerjaan Sakira</h2>
+<div class="actions" id="filters"></div><div id="gallery" class="grid">
+{portfolio.map((p,i)=><button class="card" data-id={i} data-link={'/portofolio/'+p.slug+'/'} data-category={p.category}><img loading="lazy" decoding="async" src={p.image} alt=""/>{p.title}</button>)}
+</div><details id="industri"><summary>Lihat proyek industri</summary><div><div class="tag">Pengalaman proyek</div><h2>Proyek industri</h2><div class="grid projects">
+{industry.items.map(p=><figure><div class="shot" style={'--xy:'+p.position} role="img" aria-label={p.description}></div><figcaption>{p.title}<small>{p.description}</small></figcaption></figure>)}
+
+</div><div class="actions"><a class="btn" href={wa("Halo Sakira, saya ingin membahas proyek industri.")}>Diskusikan proyek industri ↗</a></div></div></details></div></section>
+
+<section id="profil"><div class="wrap">
+<div class="split"><div><div class="tag">Tentang Sakira Workshop</div>
+<h2>{site.company}</h2>
+<p>{site.profile}</p></div>
+<div class="reasons"><h3>Mengapa memilih Sakira?</h3><ul>
+<li>Desain, fabrikasi, dan pemasangan ditangani oleh satu tim.</li>
+<li>Pilihan material atap bisa disesuaikan dengan fungsi bangunan dan kebutuhan insulasi.</li>
+<li>Anda bisa membahas struktur, atap, dan lantai dalam satu konsultasi.</li>
+</ul></div></div>
+<div class="grid">
+<article><h3>Hunian</h3><p>Butuh tempat parkir yang teduh? Kirim foto teras dan ukuran carport untuk membahas bentuk kanopi.</p></article>
+<article><h3>Komersial</h3><p>Untuk renovasi toko atau kafe, ceritakan kebutuhan area pelanggan, peneduh luar ruang, dan interior.</p></article>
+<article><h3>Industri</h3><p>Untuk gudang dan area produksi, siapkan denah atau ukuran bangunan untuk membahas rangka baja, atap, dan lantai epoksi.</p></article>
+</div>
+<details><summary>Visi dan misi {site.company}</summary>
+<p><strong>Visi</strong> — Menciptakan desain arsitektur dan interior yang inovatif dan berkelanjutan, dari struktur logam hingga atap dan lantai, agar setiap ruang lebih nyaman digunakan.</p>
+<p><strong>Misi</strong> — Merancang ruang fungsional sesuai kebutuhan pelanggan, mendukung perkembangan dan kesejahteraan tim, serta bekerja dengan integritas untuk memberi manfaat bagi pelanggan dan masyarakat.</p></details>
+</div></section>
+<section class="light" id="proses"><div class="wrap"><div class="tag">Cara kerja</div><h2>Dari sketsa hingga terpasang</h2><div class="grid">
+<article><h3>01　Konsultasi & survei</h3><p>Kirim foto lokasi dan perkiraan ukuran. Tim Sakira akan mengatur jadwal pengukuran.</p></article>
+<article><h3>02　Desain & penawaran</h3><p>Tinjau desain, pilihan material, dan rincian anggaran sebelum produksi dimulai.</p></article>
+<article><h3>03　Fabrikasi & instalasi</h3><p>Tim membuat komponen di bengkel, lalu mengirim dan memasangnya di lokasi.</p></article></div></div></section>
+<section id="workshop" class="dark"><div class="wrap split">
+<div><div class="tag">Tur bengkel · Cibinong</div><h2>Di balik proses fabrikasi</h2>
+<p>Di bengkel Sukahati, tim menyiapkan komponen baja sebelum dibawa ke lokasi pemasangan. Geser pembatas foto untuk melihat area kerja dan detail pengerjaan proyek NPCT1.</p>
+<img class="bench" loading="lazy" src="/media/sakira-12.webp" alt="Pekerja memeriksa pelat di area penyimpanan baja">
+<a href="/lokasi/">Lihat alamat dan jam buka →</a></div>
+<div class="compare"><img loading="lazy" src="/media/sakira-13.webp" alt="Area fabrikasi NPCT1"><img loading="lazy" src="/media/sakira-14.webp" alt="Detail pengerjaan baja NPCT1">
+<b>Area kerja</b><b>Detail</b><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan dua sudut bengkel" oninput="this.parentElement.style.setProperty('--pos',this.value+'%')"></div>
+</div></section>
+{published.length>0 && <section class="light"><div class="wrap"><div class="tag">Testimoni</div><h2>Kata pelanggan</h2><div class="grid">{published.map(r=><article><p>“{r.quote}”</p><strong>{r.title}</strong></article>)}</div></div></section>}
+<section id="panduan"><div class="wrap"><div class="tag">Artikel</div><h2>Panduan proyek</h2><div class="grid">
+{articles.items.slice(0,3).map(a=><article><h3><a href={'/artikel/'+a.slug+'/'}>{a.title} →</a></h3><p>{a.description}</p></article>)}
+</div></div></section>
+<section id="material"><div class="wrap"><details><summary>Katalog material · PT Adeha Metalindo</summary>
+<h2>Material atap dan lantai</h2><p>Pilih sistem pemasangan untuk membandingkan profil, lebar, dan ketebalan material. Tim Sakira dapat membantu memeriksa pilihan yang sesuai dengan desain proyek Anda.</p>
+<div class="actions" id="matFilters" role="group" aria-label="Filter material">
+<button class="chip" data-type="all" aria-pressed="true">Semua</button><button class="chip" data-type="boltless" aria-pressed="false">Tanpa baut</button><button class="chip" data-type="conventional" aria-pressed="false">Konvensional</button><button class="chip" data-type="structural" aria-pressed="false">Dek lantai</button></div><div class="grid" id="products">
+{products.items.map(p=><article data-kind={p.kind}><h3>{p.title}</h3>{p.system}<p>{p.description}</p><a href={'/produk/'+p.slug+'/'}>Detail {p.title} →</a></article>)}</div><small>Dimensi mengikuti profil perusahaan {site.company}. Konfirmasikan spesifikasi dan ketersediaan sebelum memesan.</small></details></div></section>
+<Estimator/>
+<section id="faq"><div class="wrap split"><div><div class="tag">FAQ</div><h2>Sebelum memesan</h2></div><div>
+<details><summary>Di mana saya bisa melihat ulasan pelanggan?</summary><p><a href={locationInfo.map} target="_blank" rel="noopener">Buka profil Workshop Sakira di Google Maps ↗</a> lalu buka tab Ulasan.</p></details>{faq.items.map(q=><details><summary>{q.title}</summary><p>{q.answer}</p></details>)}</div></div></section><section class="dark request"><div class="wrap"><div class="tag">Konsultasi proyek</div><h2>Sudah punya gambar atau ukuran?</h2><p>Kirim foto lokasi, ukuran awal, atau gambar kerja melalui WhatsApp.</p><div class="actions"><a class="btn" href={wa("Halo Sakira, saya ingin konsultasi proyek di ")}>Bahas proyek ↗</a><a href="#estimasi">Hitung estimasi ↑</a></div></div></section></main>
+
+<dialog id="viewer" aria-labelledby="titlePhoto"><div class="row"><h3 id="titlePhoto"></h3><button aria-label="Tutup" onclick="viewer.close()">×</button></div><img id="photo" alt=""><div class="row"><div><button aria-label="Sebelumnya" onclick="showPhoto(active-1)">←</button> <button aria-label="Berikutnya" onclick="showPhoto(active+1)">→</button></div><a id="detailLink">Detail proyek →</a><a class="btn" id="ask">Tanya proyek serupa ↗</a></div></dialog>
+<script is:inline src="/home.js"></script>
+</Base>

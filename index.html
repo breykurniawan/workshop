@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakira • Workshop ERP</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<nav id="nav"></nav><button class="veil" aria-label="Tutup navigasi" onclick="document.body.classList.remove('open')"></button>
+<main>
+<header>
+<button class="mobile" aria-label="Buka navigasi" onclick="document.body.classList.add('open')">☰</button>
+<div id="crumb"></div>
+<button id="search" onclick="findPage()">Cari menu atau dokumen <kbd>⌘ K</kbd></button>
+<label class="ai"><input id="ai" type="checkbox" checked onchange="render()"> ✦ AI demo</label>
+<select id="role" aria-label="Dashboard peran" onchange="go(0)"></select>
+</header>
+<div id="app"></div>
+<footer>CV Satria Kirana · Prototipe lokal · Seluruh transaksi dan pesan adalah simulasi. Data tersimpan di browser ini bila tersedia. <button onclick="go(9)">Pengaturan demo</button></footer>
+</main></div>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+<select id="scenario" hidden><option>0</option><option>13</option><option>17</option><option>22</option></select>
+<script src="coa.js"></script><script src="project.js"></script><script src="hr.js"></script><script src="inventory.js"></script><script src="sites.js"></script><script src="workshop.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+﻿category_code,category_name,description
+D001,Material,Pembelian material
+D002,Consumable,"Elektroda, mata gerinda, consumable"
+D003,Fuel,BBM
+D004,Transportation,Ongkos angkut
+D005,Meal,Konsumsi pekerja
+D006,Tools,Alat kerja kecil
+D007,Maintenance,Perbaikan/perawatan mesin
+D008,Electricity,Listrik
+D009,Water,Air
+D010,Salary,Upah harian
+D011,Overtime,Lembur
+D012,Accommodation,Penginapan
+D013,Parking,Parkir
+D014,Toll,Tol
+D015,Office Supplies,ATK
+D016,Safety,APD
+D017,Cleaning,Kebersihan
+D018,Communication,Internet/telepon
+D019,Rental,Sewa alat
+D020,Other,Pengeluaran lain

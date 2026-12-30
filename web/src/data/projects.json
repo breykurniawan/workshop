@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "title": "Kanopi teras rumah",
+      "category": "Kanopi",
+      "image": "/media/sakira-02.webp",
+      "slug": "proyek-9",
+      "description": "Saat memilih bentuk kanopi teras, perhatikan bukaan pintu dan arah air dari atap lama. Foto dari dalam ruang membantu menunjukkan jendela mana yang tetap perlu mendapat cahaya.",
+      "seoTitle": "Kanopi teras rumah dan akses pintu"
+    },
+    {
+      "title": "Membran halaman",
+      "category": "Membran",
+      "image": "/media/sakira-03.webp",
+      "slug": "proyek-17",
+      "description": "Tandai sisi halaman yang perlu teduh pada jam paling sering digunakan. Sertakan posisi pohon, batas pagar, dan jalur orang agar penempatan penyangga bisa dibahas saat survei.",
+      "seoTitle": "Atap membran untuk halaman rumah"
+    },
+    {
+      "title": "Rangka atap gudang",
+      "category": "Baja",
+      "image": "/media/sakira-04.webp",
+      "slug": "proyek-1",
+      "description": "Sebelum membandingkan penawaran rangka gudang, tandai jalur kendaraan dan area penyimpanan yang harus bebas kolom. Lampirkan denah serta tinggi bebas yang diperlukan di pintu masuk.",
+      "seoTitle": "Rangka atap gudang dan ruang gerak kendaraan"
+    },
+    {
+      "title": "Peneduh area parkir",
+      "category": "Membran",
+      "image": "/media/sakira-05.webp",
+      "slug": "proyek-27",
+      "description": "Untuk parkir beberapa kendaraan, gambarkan petak parkir dan arah mobil masuk. Periksa apakah posisi penyangga yang diusulkan menghalangi bukaan pintu atau ruang putar.",
+      "seoTitle": "Peneduh membran untuk area parkir"
+    },
+    {
+      "title": "Struktur atap baja",
+      "category": "Baja",
+      "image": "/media/sakira-06.webp",
+      "slug": "proyek-51",
+      "description": "Pisahkan kebutuhan rangka dari penutup atap saat meminta harga. Cantumkan apakah penawaran perlu mencakup talang, akses pemasangan dan pembongkaran penutup lama.",
+      "seoTitle": "Struktur baja untuk atap bangunan"
+    },
+    {
+      "title": "Kanopi carport",
+      "category": "Kanopi",
+      "image": "/media/sakira-07.webp",
+      "slug": "proyek-25",
+      "description": "Ukur ruang parkir saat pagar terbuka penuh. Sertakan foto mobil terparkir dan posisi saluran air agar tim dapat membahas bagian depan yang perlu terlindung dari hujan.",
+      "seoTitle": "Kanopi carport dan bukaan pagar"
+    },
+    {
+      "title": "Kanopi lengkung",
+      "category": "Kanopi",
+      "image": "/media/sakira-08.webp",
+      "slug": "proyek-21",
+      "description": "Bandingkan siluet lengkung dari depan dan samping. Tandai batas ketinggian di bawah balkon atau jendela dan kirim referensi bentuk yang Anda inginkan bersama foto fasad.",
+      "seoTitle": "Kanopi lengkung untuk fasad bangunan"
+    },
+    {
+      "title": "Membran area terbuka",
+      "category": "Membran",
+      "image": "/media/sakira-09.webp",
+      "slug": "proyek-13",
+      "description": "Bila area digunakan untuk acara, tandai letak kursi, panggung, serta jalur keluar masuk. Jelaskan sisi yang perlu tetap terbuka dan bagian yang ingin terlindung saat hujan.",
+      "seoTitle": "Membran untuk ruang kegiatan terbuka"
+    },
+    {
+      "title": "Struktur bangunan",
+      "category": "Baja",
+      "image": "/media/sakira-10.webp",
+      "slug": "proyek-46",
+      "description": "Jelaskan fungsi tiap ruang serta posisi pintu besar, mesin atau partisi. Untuk perluasan bangunan, bedakan bagian eksisting dan area baru pada denah yang dikirim untuk ditinjau.",
+      "seoTitle": "Struktur baja dan tata ruang bangunan"
+    }
+  ]
+}

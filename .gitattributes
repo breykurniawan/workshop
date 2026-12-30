@@ -1,0 +1,13 @@
+# Keep text files consistent across macOS, Windows, and Linux.
+* text=auto eol=lf
+
+# Treat binary assets as opaque files.
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.pdf binary
+*.png binary
+*.webp binary
+*.xlsx binary
+*.zip binary

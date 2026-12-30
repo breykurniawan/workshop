@@ -1,0 +1,17 @@
+# Draft; no model download or service start is implied.
+runtime:
+  provider: llama.cpp
+  base_url_env: AI_LLM_BASE_URL
+  reuse_existing: true
+  context_length: 2048
+  concurrency: 1
+  request_timeout_seconds: 60
+  verify_model_id_from_runtime: true
+reasoning_candidates:
+  - existing-qwen3.5-4b
+  - Qwen3.5-9B-GGUF-Q4_K_M
+specialist_candidates:
+  - Qwen/Qwen3-0.6B
+  - Qwen/Qwen3-1.7B
+embedding_candidate: BAAI/bge-m3
+reranker_enabled: false

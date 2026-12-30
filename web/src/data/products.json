@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "title": "ADH 4200",
+      "system": "Boltless & Seaming",
+      "description": "Tinggi profil 120 mm · Lebar 420 mm · Tebal 0,45–0,60 mm",
+      "kind": "boltless",
+      "slug": "adh-4200"
+    },
+    {
+      "title": "ADH 5000",
+      "system": "Boltless & Seaming",
+      "description": "Tinggi profil 180 mm · Lebar 500 mm · Tebal 0,45–0,60 mm",
+      "kind": "boltless",
+      "slug": "adh-5000"
+    },
+    {
+      "title": "ADH 6300",
+      "system": "Boltless & Locking",
+      "description": "Tinggi profil 90 mm · Lebar 630 mm · Tebal 0,50–0,85 mm",
+      "kind": "boltless",
+      "slug": "adh-6300"
+    },
+    {
+      "title": "ADH 6500",
+      "system": "Conventional with Connector",
+      "description": "Tinggi profil 100 mm · Lebar 650 mm · Tebal 0,50–0,85 mm",
+      "kind": "conventional",
+      "slug": "adh-6500"
+    },
+    {
+      "title": "ADH 6800",
+      "system": "Boltless & Locking",
+      "description": "Tinggi profil 52 mm · Lebar 680 mm · Tebal 0,45–0,60 mm",
+      "kind": "boltless",
+      "slug": "adh-6800"
+    },
+    {
+      "title": "ADH 6825",
+      "system": "Conventional",
+      "description": "Tinggi profil 25 mm · Lebar 680 mm · Tebal 0,25–0,60 mm",
+      "kind": "conventional",
+      "slug": "adh-6825"
+    },
+    {
+      "title": "ADH 7000",
+      "system": "Conventional",
+      "description": "Tinggi profil 40 mm · Lebar 700 mm · Tebal 0,30–0,60 mm",
+      "kind": "conventional",
+      "slug": "adh-7000"
+    },
+    {
+      "title": "ADH 7700",
+      "system": "Conventional",
+      "description": "Tinggi profil 18 mm · Lebar 770 mm · Tebal 0,30–0,60 mm",
+      "kind": "conventional",
+      "slug": "adh-7700"
+    },
+    {
+      "title": "Kruppdeck 1000",
+      "system": "Structural Floor Decking",
+      "description": "Tinggi profil 50 mm · Lebar 1000 mm · Tebal 0,70–1,20 mm",
+      "kind": "structural",
+      "slug": "kruppdeck-1000"
+    }
+  ]
+}

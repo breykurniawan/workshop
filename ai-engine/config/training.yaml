@@ -1,0 +1,34 @@
+# Draft conservative smoke-test; verify checkpoint revision/license and GPU.
+enabled: false
+base_model: Qwen/Qwen3-0.6B
+base_revision: null
+alternative_model: Qwen/Qwen3-1.7B
+quantization:
+  load_in_4bit: true
+  type: nf4
+  compute_dtype: float16
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+training:
+  max_length: 256
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  gradient_checkpointing: true
+  learning_rate: 0.0001
+  num_train_epochs: 2
+  fp16: true
+  bf16: false
+  optim: paged_adamw_8bit
+  seed: 42
+  smoke_steps: 5
+  assistant_only_loss: true
+dataset:
+  group_split: [0.8, 0.1, 0.1]
+  approval_required: true
+  reject_unredacted_data: true
+deployment:
+  automatic_promotion: false
+  exclusive_gpu: true

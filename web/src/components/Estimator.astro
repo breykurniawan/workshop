@@ -1,0 +1,19 @@
+---
+import prices from '../data/prices.json'
+import {site} from '../site'
+interface Props { category?:string }
+const {category}=Astro.props
+const options=prices.items.filter(p=>!category||p.group===category)
+if(!options.length) throw new Error('Tarif simulasi kosong: '+category)
+---
+<section class="dark" id="estimasi"><div class="wrap split"><div><div class="tag">Simulasi RAB</div><h2>Berapa anggaran<br>yang perlu disiapkan?</h2><p>Masukkan ukuran dalam meter. {category&&category!=='pagar'?'Gunakan panjang dan lebar.':'Untuk pagar, gunakan panjang dan tinggi.'} Hasilnya merupakan perkiraan awal berdasarkan luas. Tarif simulasi belum dikonfirmasi. Biaya tambahan dan pajak tidak dihitung terpisah.</p>
+<div class="calc-links"><a href="/estimasi-biaya/kanopi/">Kalkulator kanopi</a> · <a href="/estimasi-biaya/pagar/">Kalkulator pagar</a> · <a href="/layanan/mezzanine/">Mezzanine</a></div>
+<div id="summary"><h3>Rincian estimasi</h3><p id="site"></p><ol id="lines"></ol>
+<strong id="total" aria-live="polite"></strong>
+<div class="actions"><button type="button" id="csv" class="btn">Unduh CSV</button><button type="button" class="btn outline" id="printRab">Cetak / PDF</button></div>
+<small>Estimasi awal {site.company}, bukan penawaran resmi.</small></div></div>
+<form id="calc"><label>Jenis pekerjaan<select name="job">{options.map(p=><option value={p.price} data-vertical={String(p.group==="pagar")}>{p.title}</option>)}</select></label>
+<div class="row"><label>Panjang (m)<input name="long" type="number" required min="0.01" step="0.01" value={category==="kanopi"?5:category==="pagar"?2:6}></label><label><span id="dimension">{category==='pagar'?'Tinggi':'Lebar'}</span> (m)<input name="wide" type="number" required min="0.01" step="0.01" value={category==="pagar"?1.5:3}></label></div>
+<label>Lokasi proyek (opsional)<input name="place" placeholder="Misalnya, Sentul"></label>
+<label>Jumlah unit<input type="number" name="qty" min="1" max="999" value={category==="pagar"?2:1} required></label><small id="rate"></small><output id="price"></output><button class="btn" type="submit">Tambah ke RAB +</button><p>Tambahkan setiap pekerjaan sebelum mengirim atau mengunduh.</p><button type="button" class="btn" id="sendRab">Kirim rincian via WhatsApp ↗</button></form></div></section>
+<script is:inline src="/estimator.js?v=20261224-7"></script>

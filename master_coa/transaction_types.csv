@@ -1,0 +1,16 @@
+﻿transaction_type_code,name,description
+EXP,Expense,Pengeluaran biaya
+INC,Income,Penerimaan pendapatan
+PUR,Purchase,Pembelian
+SAL,Sales,Penjualan
+PAY,Payment,Pembayaran
+REC,Receipt,Penerimaan uang
+PRD,Production,Transaksi produksi
+INV,Inventory,Persediaan
+AST,Asset,Aset tetap
+DEP,Depreciation,Penyusutan
+TRF,Transfer,Transfer dana
+ADJ,Adjustment,Penyesuaian
+PRJ,Project,Transaksi proyek
+PAYR,Payroll,Penggajian
+TAX,Tax,Perpajakan

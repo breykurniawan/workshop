@@ -1,0 +1,11 @@
+[Unit]
+Description=Backup harian database SIM Bengkel Las
+
+[Service]
+Type=oneshot
+User=__APP_USER__
+Group=__APP_GROUP__
+WorkingDirectory=__APP_DIR__
+Environment=TZ=Asia/Jakarta
+ExecStart=/bin/bash __APP_DIR__/deploy/backup.sh
+Nice=10
